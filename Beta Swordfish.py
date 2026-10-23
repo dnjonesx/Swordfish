@@ -1,11 +1,6 @@
 #Swordfish Beta
 
-#I would like this game to maybe have inspiration from wordle and my work on it, but be its own game outright.
-
-#I think that I would like to use pygame on this one somehow
-
-#Next steps
-#Optimize the code as it is definitely not efficient currently
+#I am only keeping this one for fun but the other file should be used
 
 #General game stuff
 import os
