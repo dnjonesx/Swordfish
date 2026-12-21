@@ -10,6 +10,8 @@ import random
 script_dir = os.path.dirname(os.path.abspath(__file__))
 os.chdir(script_dir)
 
+image_dir = os.path.join(script_dir, "images")
+
 pygame.init()
 pygame.font.init()
 
@@ -24,7 +26,7 @@ clock = pygame.time.Clock()
 FPS = 60
 end_game = 100000000000000
 
-background_image = pygame.image.load('background.png')
+background_image = pygame.image.load(os.path.join(image_dir, 'background.png'))
 background_image = pygame.transform.scale(background_image, (750, 750))
 
 class Swordfish(pygame.sprite.Sprite):
@@ -32,7 +34,7 @@ class Swordfish(pygame.sprite.Sprite):
         super().__init__()
 
         #Image stuff
-        self.raw_image = pygame.image.load('swordfish.png').convert_alpha()
+        self.raw_image = pygame.image.load(os.path.join(image_dir, 'swordfish.png')).convert_alpha()
         self.original_image = pygame.transform.scale(self.raw_image, (100, 100))
         self.image = self.original_image.copy()
 
@@ -171,7 +173,7 @@ class Shark(pygame.sprite.Sprite):
         self.image = pygame.transform.rotate(self.original_image, self.current_angle)
         self.hitbox.center = self.rect.center
 
-shark = Shark("shark.png", 60)
+shark = Shark(os.path.join(image_dir, "shark.png"), 60)
 shark_group = pygame.sprite.GroupSingle(shark)
 
 class Fish(pygame.sprite.Sprite):
@@ -243,10 +245,10 @@ class Fish(pygame.sprite.Sprite):
         self.hitbox.center = self.rect.center
 
 fish_colors = [
-    ("green", "green_fish.png"),
-    ("yellow", "yellow_fish.png"),
-    ("orange", "orange_fish.png"),
-    ("red", "red_fish.png")
+    ("green", os.path.join(image_dir, "green_fish.png")),
+    ("yellow", os.path.join(image_dir, "yellow_fish.png")),
+    ("orange", os.path.join(image_dir, "orange_fish.png")),
+    ("red", os.path.join(image_dir, "red_fish.png"))
 ]
 
 all_fish = pygame.sprite.Group()
