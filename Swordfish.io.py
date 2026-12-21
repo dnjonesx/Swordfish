@@ -2,11 +2,11 @@
 
 #General game code
 import os
-os.environ['PYGAME_DETECT_AVX2'] = '1'
 import pygame
 import sys
 import random
 
+os.environ['PYGAME_DETECT_AVX2'] = '1'
 script_dir = os.path.dirname(os.path.abspath(__file__))
 os.chdir(script_dir)
 
