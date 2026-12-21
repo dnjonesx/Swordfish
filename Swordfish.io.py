@@ -1,4 +1,4 @@
-#Swordfish OOP
+#Swordfish
 
 #General game code
 import os
