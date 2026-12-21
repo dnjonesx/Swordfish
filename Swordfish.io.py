@@ -1,6 +1,6 @@
 #Swordfish OOP
 
-#General game stuff
+#General game code
 import os
 os.environ['PYGAME_DETECT_AVX2'] = '1'
 import pygame
@@ -33,12 +33,12 @@ class Swordfish(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
 
-        #Image stuff
+        #Image code
         self.raw_image = pygame.image.load(os.path.join(image_dir, 'swordfish.png')).convert_alpha()
         self.original_image = pygame.transform.scale(self.raw_image, (100, 100))
         self.image = self.original_image.copy()
 
-        #Positional stuff
+        #Positional code
         self.rect = self.image.get_rect()
         self.rect.center = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.speed = 5
@@ -107,12 +107,12 @@ class Shark(pygame.sprite.Sprite):
     def __init__(self, image, interval):
         super().__init__()
 
-        #Image stuff
+        #Image code
         self.raw_image = pygame.image.load(image).convert_alpha()
         self.original_image = pygame.transform.scale(self.raw_image, (125, 125))
         self.image = self.original_image.copy()
 
-        #Positional stuff
+        #Positional code
         self.rect = self.image.get_rect()
         self.rect.center = (random.uniform(50, 700), random.uniform(50, 700))
         self.interval = interval
@@ -180,12 +180,12 @@ class Fish(pygame.sprite.Sprite):
     def __init__(self, color, image, interval):
         super().__init__()
 
-        #Image stuff
+        #Image code
         self.raw_image = pygame.image.load(image).convert_alpha()
         self.original_image = pygame.transform.scale(self.raw_image, (75, 75))
         self.image = self.original_image.copy()
 
-        #Positional stuff
+        #Positional code
         self.rect = self.image.get_rect()
         self.rect.center = (random.uniform(50, 700), random.uniform(50, 700))
         self.color = color
@@ -262,7 +262,7 @@ for color, img in fish_colors:
 #While loop!
 running = True
 while running:
-    #Keep the game operating stuff
+    #Keep the game operating
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             end_game = current_time
